@@ -14,6 +14,21 @@ Static HTML site for **commercialcleaningmilwaukee.com**. No build step, no depe
 - **Email:** `info@commercialcleaningmilwaukee.com` — placeholder; confirm/create this mailbox.
 - **Form recipient:** quote forms currently send to `fernandojr@waukeshacleaningpros.com` — update when your business mailbox is ready.
 
+## Quote forms
+All 19 quote forms use Web3Forms and deliver to `fernandojr@waukeshacleaningpros.com`.
+The access key in the HTML is a public, client-side form identifier, not a secret.
+Keep recipient settings in the Web3Forms dashboard in sync when changing mailboxes.
+
+With JavaScript enabled, the form redirects to `/thank-you.html` only after the
+API confirms success. Service errors, rejected submissions, and connection
+failures preserve the customer's entries and show an inline retry/call message.
+Without JavaScript, the HTML form posts directly to Web3Forms with a success redirect.
+
+Regression tests require Python, Playwright, and a Chromium-compatible browser:
+`python tests/test_quote_forms.py`. The browser executable is currently configured
+for Brave at `/usr/bin/brave-browser-stable`; adjust that path for other systems.
+Tests intercept provider requests and do not send customer emails.
+
 ## Branding (installed)
 Real brand assets are wired in: navy serif wordmark (`assets/logo-header.png` in the
 header, `assets/logo-white-gold.png` in the footer), full favicon set + `site.webmanifest`,
