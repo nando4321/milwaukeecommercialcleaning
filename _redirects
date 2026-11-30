@@ -1,0 +1,22 @@
+# Permanent (301) redirects from old .html URLs to clean URLs.
+# Regenerate if pages are added: one line per .html page -> clean URL.
+/areas-we-serve/franklin-wi.html /areas-we-serve/franklin-wi 301
+/areas-we-serve/greenfield-wi.html /areas-we-serve/greenfield-wi 301
+/areas-we-serve/index.html /areas-we-serve/ 301
+/areas-we-serve/milwaukee-wi.html /areas-we-serve/milwaukee-wi 301
+/areas-we-serve/new-berlin-wi.html /areas-we-serve/new-berlin-wi 301
+/areas-we-serve/oak-creek-wi.html /areas-we-serve/oak-creek-wi 301
+/areas-we-serve/waukesha-wi.html /areas-we-serve/waukesha-wi 301
+/commercial-cleaning-cost-milwaukee-wi.html /commercial-cleaning-cost-milwaukee-wi 301
+/floor-care-milwaukee-wi.html /floor-care-milwaukee-wi 301
+/index.html / 301
+/industrial-cleaning-milwaukee-wi.html /industrial-cleaning-milwaukee-wi 301
+/industries-we-serve/index.html /industries-we-serve/ 301
+/industries-we-serve/industrial-warehouse.html /industries-we-serve/industrial-warehouse 301
+/industries-we-serve/medical-dental.html /industries-we-serve/medical-dental 301
+/industries-we-serve/office-buildings.html /industries-we-serve/office-buildings 301
+/industries-we-serve/retail-gyms-schools.html /industries-we-serve/retail-gyms-schools 301
+/janitorial-services-milwaukee-wi.html /janitorial-services-milwaukee-wi 301
+/medical-office-cleaning-milwaukee-wi.html /medical-office-cleaning-milwaukee-wi 301
+/office-cleaning-milwaukee-wi.html /office-cleaning-milwaukee-wi 301
+/thank-you.html /thank-you 301

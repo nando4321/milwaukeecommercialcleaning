@@ -54,7 +54,7 @@ class QuoteMarkupTests(unittest.TestCase):
                 self.assertEqual(fields["access_key"]["value"], KEY)
                 self.assertEqual(fields["email"]["type"], "email")
                 self.assertIn("required", fields["email"])
-                self.assertEqual(fields["redirect"]["value"], "https://commercialcleaningmilwaukee.com/thank-you.html")
+                self.assertEqual(fields["redirect"]["value"], "https://commercialcleaningmilwaukee.com/thank-you")
                 self.assertIn("subject", fields)
                 self.assertIn("botcheck", fields)
                 self.assertFalse(any(name.startswith("_") for name in fields if name))
@@ -126,7 +126,7 @@ class QuoteBrowserTests(unittest.TestCase):
         self.fill("areas-we-serve/new-berlin-wi.html")
         self.assertEqual(self.page.locator('[name="City"]').input_value(), "New Berlin")
         self.submit()
-        self.page.wait_for_url("**/thank-you.html")
+        self.page.wait_for_url("**/thank-you")
         self.assertTrue(self.page.url.startswith(self.base))
         self.assertEqual(len(self.requests), 1)
         payload = self.requests[0]

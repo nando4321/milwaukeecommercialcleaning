@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /thank-you.html
+Disallow: /thank-you
 
 Sitemap: https://commercialcleaningmilwaukee.com/sitemap.xml

@@ -62,7 +62,7 @@
       }).then(function (result) {
         if (result.success !== true) throw new Error('Submission was not accepted');
         status.textContent = 'Your quote request was sent successfully.';
-        window.location.assign('/thank-you.html');
+        window.location.assign('/thank-you');
       }).catch(function () {
         status.textContent = 'We could not confirm that your request was sent. Your details are still here. Please try again, or call (262) 216-2462.';
       }).finally(function () {
