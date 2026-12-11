@@ -11,7 +11,7 @@ Static HTML site for **commercialcleaningmilwaukee.com**. No build step, no depe
 
 ## ⚠️ Confirm before launch
 - **Phone:** `(262) 216-2462` — live across the site; confirm it's correct.
-- **Email:** `fernando@commercialcleaningmilwaukee.com` — placeholder; confirm/create this mailbox.
+- **Email:** `hello@commercialcleaningmilwaukee.com` — placeholder; confirm/create this mailbox.
 - **Form recipient:** quote forms currently send to `fernandojr@waukeshacleaningpros.com` — update when your business mailbox is ready.
 
 ## Quote forms
