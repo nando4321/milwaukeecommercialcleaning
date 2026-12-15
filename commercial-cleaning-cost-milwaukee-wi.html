@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commercial Cleaning Cost Milwaukee WI | 2026 Pricing Guide</title>
-<meta name="description" content="What does commercial cleaning cost in Milwaukee? 2026 price ranges per square foot, per hour and per month for office, medical and industrial cleaning.">
+<title>Milwaukee Commercial Cleaning Cost Calculator &amp; Rates</title>
+<meta name="description" content="Estimate Milwaukee office or medical cleaning costs by square foot and frequency. Compare per-visit and monthly budgets without entering contact details.">
 <link rel="canonical" href="https://commercialcleaningmilwaukee.com/commercial-cleaning-cost-milwaukee-wi">
-<meta property="og:title" content="Commercial Cleaning Cost Milwaukee WI | 2026 Pricing Guide">
-<meta property="og:description" content="What does commercial cleaning cost in Milwaukee? 2026 price ranges per square foot, per hour and per month for office, medical and industrial cleaning.">
+<meta property="og:title" content="Milwaukee Commercial Cleaning Cost Calculator &amp; Rates">
+<meta property="og:description" content="Estimate Milwaukee office or medical cleaning costs by square foot and frequency. Compare per-visit and monthly budgets without entering contact details.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://commercialcleaningmilwaukee.com/commercial-cleaning-cost-milwaukee-wi">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="estimator.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://commercialcleaningmilwaukee.com/"}, {"@type": "ListItem", "position": 2, "name": "Commercial Cleaning Cost", "item": "https://commercialcleaningmilwaukee.com/commercial-cleaning-cost-milwaukee-wi"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does commercial cleaning cost in Milwaukee?", "acceptedAnswer": {"@type": "Answer", "text": "Most Milwaukee commercial cleaning falls between $0.08 and $0.20 per square foot per visit, or roughly $30–$50 per hour for smaller jobs. Your rate depends on square footage, frequency, building type, and scope."}}, {"@type": "Question", "name": "Is it cheaper to clean more often?", "acceptedAnswer": {"@type": "Answer", "text": "Per-visit cost usually drops as frequency rises, because regular cleaning keeps a building from needing intensive work. A nightly office often has a lower per-visit price than the same office cleaned once a month."}}, {"@type": "Question", "name": "What affects my price the most?", "acceptedAnswer": {"@type": "Answer", "text": "Square footage, how many days per week, the type of facility (medical and industrial cost more than standard offices), and any add-ons like floor care or restocking consumables."}}, {"@type": "Question", "name": "Do you offer flat monthly billing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most clients prefer a predictable flat monthly rate based on their scope and frequency, so there are no surprises."}}, {"@type": "Question", "name": "Are quotes free?", "acceptedAnswer": {"@type": "Answer", "text": "Always. We provide free, no-obligation quotes and can usually turn them around the same business day."}}]}</script>
 
@@ -64,10 +65,46 @@
   <div class="container">
     <div class="crumbs"><a href="/">Home</a> / Pricing Guide</div>
     <h1>Commercial Cleaning Cost in Milwaukee</h1>
-    <p>A transparent look at what commercial cleaning actually costs in the Milwaukee market in 2026 — so you can budget with confidence before you ever request a quote.</p>
-    <a class="btn btn-quote" href="#quote">Get My Exact Price</a>
+    <p>Start with the floor area you actually need cleaned. Compare a single visit with a regular schedule, then request a walkthrough for a firm price.</p>
+    <a class="btn btn-quote" href="#calculator">Estimate my cost</a>
+    <a class="btn btn-light" href="#quote">Request a quote</a>
   </div>
 </section>
+<section id="calculator" class="container" aria-labelledby="budget-title">
+  <h2 id="budget-title">Commercial cleaning cost calculator</h2>
+  <p>Milwaukee area · No contact information needed</p>
+  <div class="budget-grid">
+    <div class="budget-inputs">
+      <label for="budget-type">Facility</label>
+      <select id="budget-type">
+        <option>Office</option><option>Medical / Dental</option><option>Industrial / Warehouse</option>
+      </select>
+      <label for="budget-area">Cleanable square feet</label>
+      <input id="budget-area" inputmode="numeric" type="text" value="2,500" aria-describedby="budget-hint">
+      <small id="budget-hint">Count only the rooms or floors on your checklist.</small>
+      <label for="budget-frequency">Cleaning schedule</label>
+      <select id="budget-frequency">
+        <option value="One-time">One visit</option>
+        <option value="1">Once a week</option><option value="2">Twice a week</option>
+        <option value="3">3 days a week</option><option value="4">4 days a week</option>
+        <option value="5">5 days a week</option><option value="6">6 days a week</option><option value="7">Every day</option>
+      </select>
+    </div>
+    <div class="budget-result">
+      <div role="status" aria-atomic="true">
+        <div id="budget-numbers" hidden>
+          <span>Per visit</span><strong id="budget-visit"></strong>
+          <div id="budget-recurring"><span>Monthly at full-visit rates</span><strong id="budget-month"></strong>
+            <a href="#contracts" style="color:#f3ce89;text-decoration:underline;display:inline-block;margin-bottom:.8rem">Compare flat monthly contracts</a>
+          </div>
+        </div>
+        <p id="budget-note">Use the pricing guide below or request a custom quote.</p>
+      </div>
+      <a class="btn btn-light" id="budget-use" href="#quote">Use details in quote form</a>
+    </div>
+  </div>
+</section>
+<script src="estimator.js" defer></script>
 <section class="section">
   <div class="container prose">
     <h2>Typical Milwaukee pricing at a glance</h2>
@@ -82,7 +119,8 @@
     </table>
     <p class="per" style="color:var(--muted);font-size:.85rem">Ranges are estimates for the Milwaukee metro and vary by building, frequency, and scope. Your quote is always free and tailored to your facility.</p>
 
-    <h2>Example monthly budgets</h2>
+    <h2 id="contracts" style="scroll-margin-top:100px">Flat monthly contract examples</h2>
+    <p>These are separate from the calculator’s full-visit rates. A recurring contract can rotate tasks, such as vacuuming private offices weekly while cleaning restrooms every night. Ask for a written scope before comparing totals.</p>
     <div class="price-cards">
       <div class="price-card"><h3>Small Office</h3><div class="amount">$400–$900</div><div class="per">~2,500 sq ft · 2–3x/week</div></div>
       <div class="price-card featured"><h3>Mid-Size Office</h3><div class="amount">$1,000–$2,200</div><div class="per">~8,000 sq ft · nightly</div></div>
