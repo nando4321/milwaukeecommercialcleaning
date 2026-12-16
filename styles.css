@@ -456,3 +456,10 @@ p{margin:0 0 1rem}
 .prose h3{margin-top:1.4rem}
 .footer-address{font-style:normal;color:inherit;opacity:.85;margin:.6rem 0 .2rem;line-height:1.45}
 .footer-hours{opacity:.85;margin:0}
+
+/* Mobile call bar: keeps the phone number on screen while scrolling (added by script.js) */
+.mobile-call{display:none}
+@media(max-width:900px){
+  .mobile-call{display:flex;align-items:center;justify-content:center;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;min-height:52px;border-radius:999px;background:var(--gold-grad);color:#2a1d05;font-weight:800;font-size:1.02rem;text-decoration:none;box-shadow:0 14px 30px -12px rgba(156,116,48,.7)}
+  body.has-mobile-call{padding-bottom:80px}
+}

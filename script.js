@@ -15,6 +15,17 @@
     });
   }
 
+  // ---------- Mobile call bar (stays on screen while scrolling) ----------
+  var topPhone = document.querySelector('.topbar-phone');
+  if (topPhone && !document.querySelector('.mobile-call')) {
+    var call = document.createElement('a');
+    call.className = 'mobile-call';
+    call.href = topPhone.getAttribute('href');
+    call.textContent = topPhone.textContent;
+    document.body.appendChild(call);
+    document.body.classList.add('has-mobile-call');
+  }
+
   // ---------- Prefill city on city pages ----------
   var pageCity = document.body.getAttribute('data-city');
   if (pageCity) {
