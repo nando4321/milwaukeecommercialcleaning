@@ -15,6 +15,19 @@
     });
   }
 
+  // ---------- Analytics events (GA4; no names, emails or phone numbers are sent) ----------
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href^="tel:"]');
+    if (!link) return;
+    var where = link.classList.contains('mobile-call') ? 'mobile_call_bar'
+      : link.classList.contains('topbar-phone') ? 'topbar'
+      : link.closest('footer') ? 'footer' : 'page';
+    track('click_to_call', { link_location: where, page_path: location.pathname });
+  });
+
   // ---------- Mobile call bar (stays on screen while scrolling) ----------
   var topPhone = document.querySelector('.topbar-phone');
   if (topPhone && !document.querySelector('.mobile-call')) {
@@ -55,6 +68,7 @@
       delete payload.redirect;
       if (payload.botcheck) return;
       busy = true;
+      var sent = false;
       button.disabled = true;
       button.textContent = 'Sending…';
       form.setAttribute('aria-busy', 'true');
@@ -72,12 +86,23 @@
         return response.json();
       }).then(function (result) {
         if (result.success !== true) throw new Error('Submission was not accepted');
+        sent = true;
         status.textContent = 'Your quote request was sent successfully.';
-        window.location.assign('/thank-you');
+        var leadParams = {
+          form_location: location.pathname,
+          lead_source: payload['Found Us Via'] || 'not given',
+          building_type: payload['Building Type'] || ''
+        };
+        try { sessionStorage.setItem('mccLastLeadEvent', JSON.stringify({ name: 'generate_lead', params: leadParams })); } catch (e) {}
+        var left = false;
+        var goThankYou = function () { if (!left) { left = true; window.location.assign('/thank-you'); } };
+        track('generate_lead', Object.assign({}, leadParams, { event_callback: goThankYou, event_timeout: 1200 }));
+        setTimeout(goThankYou, 1500);
       }).catch(function () {
         status.textContent = 'We could not confirm that your request was sent. Your details are still here. Please try again, or call (262) 216-2462.';
       }).finally(function () {
         clearTimeout(timer);
+        if (sent) return; // sent: stay locked until the thank-you page loads
         busy = false;
         button.disabled = false;
         button.textContent = originalText;
